@@ -68,7 +68,7 @@ class Autosol(JsaCommand):
                     if proc.stdout is None:
                         raise JsaExceptions.JsaRuntimeError("proc.stdout is None")
                     while chunk := proc.stdout.read1():
-                        sys.stdout.write(chunk.decode(encoding='utf-8', errors='ignore'))
+                        sys.stdout.buffer.write(chunk)
                         sys.stdout.flush()
                         sol_log.write(chunk)
             return proc.wait()
