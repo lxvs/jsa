@@ -145,14 +145,14 @@ archive_windows ()
     local archive_name="$name-$description-windows"
     exe7z=$(find_7z) || return
     printf "using %s\n" "$exe7z"
-    printf "creating archive: %s\n" "$archive_name.7z"
+    printf "creating archive: %s\n" "$archive_name.zip"
     (
         cd dist || return
         (
             set +o noglob
-            rm -f "$name"-*.7z
+            rm -f "$name"-*.zip
         )
-        "$exe7z" a -mx9 "$archive_name.7z" "$name/" || return
+        "$exe7z" a -mx5 "$archive_name.zip" "$name/" || return
     ) || return
 }
 
